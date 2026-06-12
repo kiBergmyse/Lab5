@@ -1,0 +1,105 @@
+@startuml
+!theme plain
+skinparam classAttributeIconSize 0
+skinparam class {
+    BackgroundColor white
+    BorderColor black
+    ArrowColor black
+}
+
+package collection {
+    class Movie {
+        - long id
+        - String name
+        - Coordinates coordinates
+        - LocalDateTime creationDate
+        - long oscarsCount
+        - float budget
+        - String tagline
+        - MovieGenre genre
+        - Person operator
+        + Movie(long, String, Coordinates, LocalDateTime, long, float, String, MovieGenre, Person)
+        + isValid() : boolean
+        + setId(long)
+        + setName(String)
+        + setCoordinates(Coordinates)
+        + setCreationDate(LocalDateTime)
+        + setOscarsCount(long)
+        + setBudget(float)
+        + setTagline(String)
+        + setGenre(MovieGenre)
+        + setOperator(Person)
+        + getId() : long
+        + getName() : String
+        + getCoordinates() : Coordinates
+        + getCreationDate() : LocalDateTime
+        + getOscarsCount() : long
+        + getBudget() : float
+        + getTagline() : String
+        + getGenre() : MovieGenre
+        + getOperator() : Person
+        + compareTo(Movie) : int
+        + toString() : String
+    }
+
+    class Coordinates {
+        - double x
+        - Float y
+        + Coordinates(double, Float)
+        + isValid() : boolean
+        + setX(double)
+        + setY(Float)
+        + getX() : double
+        + getY() : Float
+        + toString() : String
+    }
+
+    class Person {
+        - String name
+        - LocalDate birthday
+        - Color eyeColor
+        - Color hairColor
+        - Country nationality
+        + Person(String, LocalDate, Color, Color, Country)
+        + isValid() : boolean
+        + setName(String)
+        + setBirthday(LocalDate)
+        + setEyeColor(Color)
+        + setHairColor(Color)
+        + setNationality(Country)
+        + getName() : String
+        + getBirthday() : LocalDate
+        + getEyeColor() : Color
+        + getHairColor() : Color
+        + getNationality() : Country
+        + toString() : String
+    }
+
+    enum MovieGenre {
+        MUSICAL
+        FANTASY
+        SCIENCE_FICTION
+    }
+
+    enum Color {
+        BLACK
+        BLUE
+        ORANGE
+        WHITE
+    }
+
+    enum Country {
+        FRANCE
+        INDIA
+        VATICAN
+        THAILAND
+        NORTH_KOREA
+    }
+
+    Movie *-- Coordinates
+    Movie *-- Person
+    Movie --> MovieGenre
+    Person --> Color
+    Person --> Country
+}
+@enduml

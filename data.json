@@ -1,0 +1,74 @@
+{
+  "1": {
+    "id": 1,
+    "name": "Interstellar_Updated",
+    "coordinates": {
+      "x": 100.0,
+      "y": 200.5
+    },
+    "creationDate": "2026-04-15T18:55:19.016987",
+    "oscarsCount": 0,
+    "budget": 2.0E8,
+    "tagline": "Updated Tagline",
+    "genre": "SCIENCE_FICTION",
+    "operator": {
+      "name": "Christopher Nolan",
+      "eyeColor": "BLUE",
+      "nationality": "FRANCE"
+    }
+  },
+  "2": {
+    "id": 2,
+    "name": "Movie",
+    "coordinates": {
+      "x": 50.0,
+      "y": -11110.0
+    },
+    "creationDate": "2026-04-29T02:43:33.571430",
+    "oscarsCount": 4,
+    "budget": 6.0E7,
+    "tagline": "cool slogan",
+    "genre": "MUSICsAL",
+    "operator": {
+      "name": "Frank",
+      "birthday": "2000-10-10",
+      "eyeColor": "BLUE",
+      "hairColor": "BLACK",
+      "nationality": "INDIA"
+    }
+  },
+  "3": {
+    "id": 3,
+    "name": "film",
+    "coordinates": {
+      "x": 10.0,
+      "y": 55.5
+    },
+    "creationDate": "2026-04-15T18:55:19.003272",
+    "oscarsCount": 0,
+    "budget": 1.75E8,
+    "tagline": "wow",
+    "operator": {
+      "name": "autor"
+    }
+  },
+  "4": {
+    "id": 4,
+    "name": "1",
+    "coordinates": {
+      "x": 1.0,
+      "y": 1.0
+    },
+    "creationDate": "2026-04-15T19:37:27.900708",
+    "oscarsCount": 1,
+    "budget": 1.0,
+    "tagline": "1",
+    "genre": "MUSICAL",
+    "operator": {
+      "name": "1",
+      "eyeColor": "BLACK",
+      "hairColor": "BLACK",
+      "nationality": "FRANCE"
+    }
+  }
+}

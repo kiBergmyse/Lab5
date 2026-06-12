@@ -1,0 +1,179 @@
+@startuml
+!theme plain
+skinparam classAttributeIconSize 0
+skinparam class {
+    BackgroundColor white
+    BorderColor black
+    ArrowColor black
+}
+
+package commands {
+    interface Command {
+        + execute(String[])
+        + getDescription() : String
+        + getName() : String
+    }
+
+    class HelpCommand {
+        - Map<String, Command> commands
+        + HelpCommand(Map<String, Command>)
+        + execute(String[])
+        + getName() : String
+        + getDescription() : String
+    }
+
+    class InfoCommand {
+        - CollectionHandler collectionHandler
+        + InfoCommand(CollectionHandler)
+        + execute(String[])
+        + getName() : String
+        + getDescription() : String
+    }
+
+    class ShowCommand {
+        - CollectionHandler collectionHandler
+        + ShowCommand(CollectionHandler)
+        + execute(String[])
+        + getName() : String
+        + getDescription() : String
+    }
+
+    class InsertCommand {
+        - CollectionHandler collectionHandler
+        - MovieAsker movieAsker
+        + InsertCommand(CollectionHandler, MovieAsker)
+        + execute(String[])
+        - createNewMovie(Integer) : Movie
+        + getName() : String
+        + getDescription() : String
+    }
+
+    class UpdateCommand {
+        - CollectionHandler collectionHandler
+        - MovieAsker movieAsker
+        + UpdateCommand(CollectionHandler, MovieAsker)
+        + execute(String[])
+        - createUpdatedMovie(long) : Movie
+        + getName() : String
+        + getDescription() : String
+    }
+
+    class RemoveKeyCommand {
+        - CollectionHandler collectionHandler
+        + RemoveKeyCommand(CollectionHandler)
+        + execute(String[])
+        + getName() : String
+        + getDescription() : String
+    }
+
+    class ClearCommand {
+        - CollectionHandler collectionHandler
+        + ClearCommand(CollectionHandler)
+        + execute(String[])
+        + getName() : String
+        + getDescription() : String
+    }
+
+    class ReplaceIfGreaterCommand {
+        - CollectionHandler collectionHandler
+        - MovieAsker movieAsker
+        + ReplaceIfGreaterCommand(CollectionHandler, MovieAsker)
+        + execute(String[])
+        - createNewMovie(long) : Movie
+        - replaceIfBetter(Integer, Movie, Movie)
+        + getName() : String
+        + getDescription() : String
+    }
+
+    class ReplaceIfLoweCommand {
+        - CollectionHandler collectionHandler
+        - MovieAsker movieAsker
+        + ReplaceIfLoweCommand(CollectionHandler, MovieAsker)
+        + execute(String[])
+        - createNewMovie(long) : Movie
+        - compareAndReplace(Integer, Movie, Movie)
+        + getName() : String
+        + getDescription() : String
+    }
+
+    class AverageOfBudgetCommand {
+        - CollectionHandler collectionHandler
+        + AverageOfBudgetCommand(CollectionHandler)
+        + execute(String[])
+        + getName() : String
+        + getDescription() : String
+    }
+
+    class GroupCountingByOperatorCommand {
+        - CollectionHandler collectionHandler
+        + GroupCountingByOperatorCommand(CollectionHandler)
+        + execute(String[])
+        - countOperators(Collection<Movie>) : Map<String, Integer>
+        - printGroups(Map<String, Integer>)
+        + getName() : String
+        + getDescription() : String
+    }
+
+    class FilterByOscarsCountCommand {
+        - CollectionHandler collectionHandler
+        + FilterByOscarsCountCommand(CollectionHandler)
+        + execute(String[])
+        - filterAndPrint(long)
+        + getName() : String
+        + getDescription() : String
+    }
+
+    class HistoryCommand {
+        - Console console
+        + HistoryCommand(Console)
+        + execute(String[])
+        + getName() : String
+        + getDescription() : String
+    }
+
+    class SaveCommand {
+        - CollectionHandler collectionHandler
+        + SaveCommand(CollectionHandler)
+        + execute(String[])
+        + getName() : String
+        + getDescription() : String
+    }
+
+    class ExecuteCommand {
+        - Console console
+        - MovieAsker movieAsker
+        - Set<String> scriptStack
+        + ExecuteCommand(Console, MovieAsker)
+        + execute(String[])
+        - checkFileAndRecursion(File) : boolean
+        - runScriptProcess(File)
+        - readCommands(Scanner)
+        + getName() : String
+        + getDescription() : String
+    }
+
+    class ExitCommand {
+        + ExitCommand()
+        + execute(String[])
+        + getName() : String
+        + getDescription() : String
+    }
+
+    Command <|.. HelpCommand
+    Command <|.. InfoCommand
+    Command <|.. ShowCommand
+    Command <|.. InsertCommand
+    Command <|.. UpdateCommand
+    Command <|.. RemoveKeyCommand
+    Command <|.. ClearCommand
+    Command <|.. ReplaceIfGreaterCommand
+    Command <|.. ReplaceIfLoweCommand
+    Command <|.. AverageOfBudgetCommand
+    Command <|.. GroupCountingByOperatorCommand
+    Command <|.. FilterByOscarsCountCommand
+    Command <|.. HistoryCommand
+    Command <|.. SaveCommand
+    Command <|.. ExecuteCommand
+    Command <|.. ExitCommand
+}
+@enduml

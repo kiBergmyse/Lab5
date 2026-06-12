@@ -1,0 +1,52 @@
+@startuml
+!theme plain
+skinparam classAttributeIconSize 0
+skinparam class {
+    BackgroundColor white
+    BorderColor black
+    ArrowColor black
+}
+
+package handlers {
+    class CollectionHandler {
+        - TreeMap<Integer, Movie> treeMap
+        - LocalDateTime lastInitTime
+        - Gson gson
+        + CollectionHandler()
+        + load()
+        - validateCollection(TreeMap<Integer, Movie>) : TreeMap<Integer, Movie>
+        + getGson() : Gson
+        + getFilePath() : String
+        + getCollection() : TreeMap<Integer, Movie>
+        + getLastInitTime() : LocalDateTime
+        + getKeyById(long) : Integer
+    }
+
+    class MovieAsker {
+        - Scanner scanner
+        + MovieAsker(Scanner)
+        + askMovieName() : String
+        + askOpName() : String
+        + setScanner(Scanner)
+        + askTagline() : String
+        + askOscarsCount() : long
+        + askBudget() : float
+        + askCoordinates() : Coordinates
+        + askGenre() : MovieGenre
+        + askOperator() : Person
+        - askColor() : Color
+        - askCountry() : Country
+        + askBirthday() : LocalDate
+    }
+
+    class Console {
+        - Map<String, Command> commands
+        - List<String> history
+        + Console(CollectionHandler, MovieAsker)
+        + handle(String)
+        + getHistory() : List<String>
+    }
+}
+
+handlers ..> collection : uses
+@enduml
